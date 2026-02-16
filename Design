@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DesignDash Pro - Unique Designs</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        header { text-align: center; padding: 20px; background: rgba(0,0,0,0.5); }
+        .container { max-width: 1200px; margin: 20px auto; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+        form { margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        input, select, button { padding: 10px; border: none; border-radius: 5px; }
+        button { background: #4CAF50; color: white; cursor: pointer; }
+        .preview { text-align: center; margin-top: 20px; }
+        .design-svg { width: 300px; height: 300px; border: 2px solid white; margin: 10px auto; }
+        .gallery { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .design-item { background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px; width: 250px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DesignDash Pro</h1>
+        <p>Generate Unique T-Shirt & Sticker Designs</p>
+    </header>
+    <div class="container">
+        <h2>Customize Your Design</h2>
+        <form id="designForm">
+            <input type="text" id="theme" placeholder="Theme (e.g., space, animals)" required>
+            <input type="text" id="style" placeholder="Style (e.g., minimalist, retro)">
+            <input type="text" id="colors" placeholder="Colors (e.g., blue, neon)">
+            <select id="type">
+                <option value="t-shirt">T-Shirt</option>
+                <option value="sticker">Sticker</option>
+            </select>
+            <button type="submit">Generate Unique Design</button>
+        </form>
+        <div class="preview" id="preview"></div>
+        
+        <h2>Design Gallery</h2>
+        <div class="gallery">
+            <div class="design-item">
+                <h3>Nebula Nomad (T-Shirt)</h3>
+                <svg class="design-svg" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="blue" opacity="0.5"/>
+                    <circle cx="30" cy="30" r="10" fill="white"/>
+                    <text x="50" y="90" text-anchor="middle" fill="white">Space Theme</text>
+                </svg>
+                <button onclick="downloadSVG(this.previousElementSibling)">Download</button>
+            </div>
+            <div class="design-item">
+                <h3>Mystic Mandala (Sticker)</h3>
+                <svg class="design-svg" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" stroke="purple" stroke-width="2" fill="none"/>
+                    <circle cx="50" cy="50" r="20" fill="gold"/>
+                    <text x="50" y="90" text-anchor="middle" fill="white">Mandala</text>
+                </svg>
+                <button onclick="downloadSVG(this.previousElementSibling)">Download</button>
+            </div>
+            <!-- Add more static designs here -->
+        </div>
+    </div>
+    <script>
+        document.getElementById('designForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const theme = document.getElementById('theme').value;
+            const style = document.getElementById('style').value;
+            const colors = document.getElementById('colors').value;
+            const type = document.getElementById('type').value;
+            
+            // Randomized elements for uniqueness
+            const randomShapes = ['circle', 'rect', 'polygon'][Math.floor(Math.random() * 3)];
+            const randomSize = Math.floor(Math.random() * 20) + 10;
+            const randomColor = colors.split(',')[Math.floor(Math.random() * colors.split(',').length)].trim() || 'blue';
+            
+            // Generate simple SVG design
+            const svg = `
+                <svg class="design-svg" viewBox="0 0 100 100">
+                    <${randomShapes} cx="50" cy="50" r="${randomSize}" width="${randomSize*2}" height="${randomSize*2}" fill="${randomColor}" opacity="0.7"/>
+                    <text x="50" y="90" text-anchor="middle" fill="white">${style} ${theme} (${type})</text>
+                </svg>
+            `;
+            
+            document.getElementById('preview').innerHTML = `
+                <h3>Your Unique Design</h3>
+                ${svg}
+                <p>Description: A ${style} ${theme} design in ${colors}, featuring a ${randomShapes} element for ${type}.</p>
+                <button onclick="downloadSVG(this.previousElementSibling.previousElementSibling)">Download</button>
+            `;
+        });
+        
+        function downloadSVG(svgElement) {
+            const svgData = new XMLSerializer().serializeToString(svgElement);
+            const svgBlob = new Blob([svgData], {type: 'image/svg+xml;charset=utf-8'});
+            const url = URL.createObjectURL(svgBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'design.svg';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
